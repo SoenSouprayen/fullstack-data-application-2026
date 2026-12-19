@@ -1,0 +1,54 @@
+name: seance5-auth
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Copier .env.example vers .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copier .env.example vers .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Copier .env.example vers .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/01-test.sql:/docker-entrypoint-initdb.d/01-test.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: ./backend
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./backend/app:/code/app
+      - ./backend/tests:/code/tests
+      - ./backend/alembic:/code/alembic
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  frontend:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://backend:8000
+      COOKIE_SECURE: "false"
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./frontend/app:/code/app
+      - ./frontend/tests:/code/tests
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/static/style.css')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:

@@ -86,9 +86,9 @@ def get_item(item_id: int):
 
 | Requête | Code attendu | Corps |
 |---|---|---|
-| `GET /items/42` | ? | ? |
-| `GET /items/abc` | ? | ? |
-| `GET /items/-1` | ? | ? |
+| `GET /items/42` | 200 | `{"item_id":42}` |
+| `GET /items/abc` | 422 | Erreur de conversion en entier sur `item_id`. |
+| `GET /items/-1` | 200 | `{"item_id":-1}` avant l’ajout de `Path(ge=1)`. |
 
 La dernière ligne vous pose une question : rien dans le code n'interdit un identifiant négatif.
 Corrigez avec `Path` :

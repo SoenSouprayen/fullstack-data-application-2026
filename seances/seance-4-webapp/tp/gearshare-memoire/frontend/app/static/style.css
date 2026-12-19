@@ -1,0 +1,72 @@
+:root {
+  --bleu: #164aa5;
+  --texte: #1c2b43;
+  --bordure: #ced7e5;
+}
+
+body {
+  margin: 0;
+  color: var(--texte);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header { background: var(--bleu); }
+main, nav, footer { max-width: 960px; margin: auto; padding: 1rem; }
+footer { margin-top: 3rem; border-top: 1px solid var(--bordure); color: #526179; }
+a { color: var(--bleu); }
+h1, h2 { line-height: 1.2; overflow-wrap: anywhere; }
+nav, .heading, .actions, form.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+nav a, nav button { color: white; text-decoration: none; }
+nav a:hover, nav button:hover { text-decoration: underline; }
+nav button { padding: 0; }
+.logo { margin-right: auto; font-size: 1.35rem; font-weight: bold; }
+.heading { justify-content: space-between; }
+
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td, section { padding: .8rem .5rem; border-bottom: 1px solid var(--bordure); text-align: left; }
+td, p { overflow-wrap: anywhere; }
+th { background: #f0f5fc; }
+
+form { display: grid; max-width: 420px; gap: .6rem; }
+main form { margin: 1rem 0; }
+form.search { max-width: none; align-items: end; padding: 1rem; background: #f0f5fc; border-radius: .5rem; }
+.search label { display: grid; gap: .3rem; flex: 1; }
+.search a { padding: .5rem; }
+input, textarea, button { font: inherit; }
+input:not([type="checkbox"]), textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: .5rem;
+  border: 1px solid #8797ae;
+  border-radius: .35rem;
+}
+
+button, .button {
+  background: var(--bleu);
+  border: 0;
+  border-radius: .35rem;
+  color: white;
+  padding: .55rem 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+main button:hover, .button:hover { background: #103675; }
+button.danger { color: #98211b; background: #fff1ef; }
+.errors, .success { padding: 1rem 1.5rem; border-radius: .4rem; }
+.errors { background: #fff1ef; color: #98211b; }
+.success { background: #e0f6ea; color: #11643c; }
+
+@media (max-width: 600px) {
+  nav { gap: .75rem; }
+  .logo { width: 100%; }
+  .search label { flex-basis: 100%; }
+  th, td { padding: .5rem .25rem; font-size: .9rem; }
+}

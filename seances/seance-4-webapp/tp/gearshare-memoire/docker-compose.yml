@@ -1,0 +1,33 @@
+name: seance4-memoire
+
+services:
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./backend/app:/code/app
+      - ./backend/tests:/code/tests
+      - ./backend/pytest.ini:/code/pytest.ini:ro
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  frontend:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./frontend/app:/code/app
+      - ./frontend/tests:/code/tests
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/static/style.css')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

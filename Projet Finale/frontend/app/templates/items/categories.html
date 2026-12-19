@@ -1,0 +1,3 @@
+{% for categorie in categories %}
+  <option value="{{ categorie }}"{% if categorie == values.categorie %} selected{% endif %}>{{ categorie }}</option>
+{% endfor %}

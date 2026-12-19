@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Mon compte{% endblock %}
+{% block content %}
+  <h1>Mon compte</h1>
+  <p>{{ user.email }}</p>
+  {% if request.query_params.get("modifie") == "ok" %}
+    <p class="success" role="status">Nom mis à jour.</p>
+  {% endif %}
+  {% include "errors.html" %}
+  <form method="post" action="/compte">
+    <label for="display_name">Nom affiché sur les annonces</label>
+    <input id="display_name" name="display_name" required minlength="2" maxlength="80"
+           value="{{ user.display_name }}">
+    <button type="submit">Enregistrer</button>
+  </form>
+{% endblock %}

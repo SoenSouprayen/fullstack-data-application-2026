@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Matériel{% endblock %}
+{% block content %}
+  <div class="heading">
+    <h1>Matériel à partager</h1>
+    <a class="button" href="{% if request.cookies.get('access_token') %}/items/new{% else %}/connexion?suivant=/items/new{% endif %}">Proposer un objet</a>
+  </div>
+  <form class="search" method="get" action="/items">
+    <label>Nom du matériel<input name="q" value="{{ values.q }}" placeholder="Ex. Perceuse"></label>
+    <label>Catégorie
+      <select name="categorie">
+        <option value="">Toutes les catégories</option>
+        {% include "items/categories.html" %}
+      </select>
+    </label>
+    <label>Du<input type="date" name="date_debut" value="{{ values.date_debut }}"></label>
+    <label>Au<input type="date" name="date_fin" value="{{ values.date_fin }}"></label>
+    <button type="submit">Rechercher</button>
+    <a href="/items">Effacer</a>
+  </form>
+  {% include "errors.html" %}
+  {% if items %}
+    <table>
+      <thead><tr><th>Objet</th><th>Tarif / jour</th><th>Statut</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>
+              <a href="/items/{{ item.id }}{% if values.date_debut %}?date_debut={{ values.date_debut }}&amp;date_fin={{ values.date_fin }}{% endif %}">{{ item.titre }}</a>
+              <small class="category">{{ item.categorie }}</small>
+            </td>
+            <td>{{ item.tarif_jour }} €</td>
+            <td>{{ "Disponible" if item.disponible else "Indisponible" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% elif not errors %}
+    <p>Aucun matériel trouvé.</p>
+  {% endif %}
+  {% if previous %}<a href="{{ previous }}">Page précédente</a>{% endif %}
+  {% if next %}<a href="{{ next }}">Page suivante</a>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  front:
+    build: ./front
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8080:8080"

@@ -14,6 +14,7 @@ templates = Jinja2Templates(directory="app/templates")
 def hello(request: Request):
     try:
         response = httpx.get(API_URL, timeout=3.0)
+        response.raise_for_status()
         api_message = response.json()["message"]
     except httpx.HTTPError:
         api_message = "impossible de contacter l'api"

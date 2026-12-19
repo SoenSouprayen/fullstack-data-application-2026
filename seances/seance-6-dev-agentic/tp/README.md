@@ -1,5 +1,7 @@
 # TP — Séance 6 : livrer une feature avec un agent
 
+> **Rendu local** — Le [projet Emprent de Materiel-ESIEE PARIS](../../../Projet%20Finale/README.md) contient la [fiche des avis](../../../Projet%20Finale/docs/features/avis/fiche.md), le [plan](../../../Projet%20Finale/docs/features/avis/plan.md), les [tests](../../../Projet%20Finale/backend/tests/test_avis.py) et la [revue](../../../Projet%20Finale/docs/revue-projet.md).
+
 ## Ce que vous allez faire
 
 Vous allez outiller votre dépôt pour travailler avec un agent — un fichier d'instructions, un

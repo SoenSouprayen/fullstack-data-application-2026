@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Historique{% endblock %}
+{% block content %}
+  <h1>Mes prêts et emprunts</h1>
+  {% if reservations %}
+    <table>
+      <thead><tr><th>Annonce</th><th>Rôle</th><th>Dates</th><th>Statut</th></tr></thead>
+      <tbody>
+        {% for reservation in reservations %}
+          <tr>
+            <td><a href="/items/{{ reservation.item_id }}">{{ reservation.item.titre }}</a></td>
+            <td>{{ "Emprunt" if reservation.borrower_id == user.id else "Prêt" }}</td>
+            <td>Du {{ reservation.date_debut }} au {{ reservation.date_fin }}</td>
+            <td>{{ reservation.statut }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Aucune réservation.</p>
+  {% endif %}
+{% endblock %}

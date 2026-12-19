@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+  <div class="heading dashboard-heading">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>{{ stats.nom }} · {{ stats.jour.strftime('%d/%m/%Y') }}</p>
+    </div>
+    <a class="button" href="/items/new">Proposer un objet</a>
+  </div>
+
+  <dl class="stats">
+    <div>
+      <dt>Matériels publiés</dt>
+      <dd>{{ stats.annonces }}</dd>
+    </div>
+    <div>
+      <dt>Prêts en cours</dt>
+      <dd>{{ stats.prets_en_cours }}</dd>
+    </div>
+    <div>
+      <dt>Emprunts en cours</dt>
+      <dd>{{ stats.emprunts_en_cours }}</dd>
+    </div>
+    <div{% if stats.retards %} class="late"{% endif %}>
+      <dt>Retours en retard</dt>
+      <dd>{{ stats.retards }}</dd>
+    </div>
+  </dl>
+
+  <div class="heading">
+    <h2>Retours à suivre</h2>
+    <a href="/historique">Tout l’historique</a>
+  </div>
+  {% if stats.retours %}
+    <ul class="returns">
+      {% for retour in stats.retours %}
+        <li>
+          <div>
+            <a href="/items/{{ retour.item_id }}">{{ retour.titre }}</a>
+            <small>{{ "À rendre" if retour.a_rendre else "À récupérer" }}</small>
+          </div>
+          {% if retour.date_fin < stats.jour %}
+            <strong class="late">En retard</strong>
+          {% elif retour.date_fin == stats.jour %}
+            <strong>Aujourd’hui</strong>
+          {% endif %}
+          <time datetime="{{ retour.date_fin }}">{{ retour.date_fin.strftime('%d/%m/%Y') }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if stats.prets_en_cours + stats.emprunts_en_cours > 5 %}
+      <p>Les cinq premiers retours sont affichés. Retrouvez les autres dans l’historique.</p>
+    {% endif %}
+  {% else %}
+    <p class="empty">Aucun objet à rendre ou à récupérer pour le moment. <a href="/items">Parcourir le catalogue</a></p>
+  {% endif %}
+
+  <h2>Bilan de mes prêts</h2>
+  <dl class="stats summary">
+    <div>
+      <dt>Prêts terminés</dt>
+      <dd>{{ stats.prets_termines }}</dd>
+    </div>
+    <div>
+      <dt>Revenus estimés</dt>
+      <dd>{{ stats.revenus_estimes|replace('.', ',') }} €</dd>
+    </div>
+    <div>
+      <dt>Note moyenne reçue</dt>
+      {% if stats.nombre_avis %}
+        <dd>{{ ("%.2f"|format(stats.note_moyenne))|replace('.', ',') }} / 5 <small>({{ stats.nombre_avis }} avis)</small></dd>
+      {% else %}
+        <dd><small>Aucun avis reçu</small></dd>
+      {% endif %}
+    </div>
+  </dl>
+  <p class="estimate">L’estimation utilise les jours réservés et le tarif journalier enregistré pour chaque prêt terminé. Le jour du retour est exclu.</p>
+{% endblock %}
