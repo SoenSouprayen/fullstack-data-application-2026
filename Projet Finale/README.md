@@ -2,6 +2,8 @@
 
 Emprent de Materiel-ESIEE PARIS permet aux étudiants de publier du matériel, de le réserver pour une période et de laisser un avis après la restitution.
 
+La note [Utilisation de l’IA dans le projet](UTILISATION_IA.md) précise les contributions de Codex au développement et aux tests.
+
 ## Démarrage local
 
 Depuis ce dossier, avec Docker Desktop en fonctionnement, lancer les commandes suivantes.
